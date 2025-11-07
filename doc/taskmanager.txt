@@ -1,0 +1,11 @@
+*taskmanager*
+
+Vim Task Manager Plugin
+
+Commands:
+  :AddTask <text>     Add a task
+  :TaskList           Show task buffer
+  :Done <n>           Mark task number n done
+
+Files:
+  Stored in ~/.vim_tasks by default
