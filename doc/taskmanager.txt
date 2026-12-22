@@ -1,11 +1,26 @@
-*taskmanager*
+*taskmanager.txt*  A small Markdown-style task list for Vim       *taskmanager*
 
-Vim Task Manager Plugin
+==============================================================================
+COMMANDS                                               *taskmanager-commands*
 
-Commands:
-  :AddTask <text>     Add a task
-  :TaskList           Show task buffer
-  :Done <n>           Mark task number n done
+:AddTask {text}                                                    *:AddTask*
+        Append "- [ ] {text}" to the task file.
 
-Files:
-  Stored in ~/.vim_tasks by default
+:TaskList                                                         *:TaskList*
+        Open the tasks in a scratch buffer named "Tasks", with line numbers
+        that match the numbers |:Done| takes. Run it again to refresh.
+
+:Done {n}                                                             *:Done*
+        Mark task {n} as done ("- [x]"). Reports an error for anything that
+        is not the number of an existing task.
+
+==============================================================================
+CONFIGURATION                                            *taskmanager-config*
+
+                                                         *g:taskmanager_file*
+g:taskmanager_file      Path of the task file. Default: "~/.vim_tasks".
+                        Missing parent directories are created on first save.
+>
+        let g:taskmanager_file = expand('~/.local/share/vim_tasks')
+<
+ vim:tw=78:ts=8:ft=help:norl:
